@@ -12,8 +12,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <style>
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css');
-:root{--bg:#ffffff;--ink:#111111;--muted:#595959;--line:#dedede}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,Arial,sans-serif;word-break:keep-all;overflow-wrap:break-word;line-height:1.65}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}button:focus-visible,a:focus-visible{outline:2px solid #111111;outline-offset:5px}.wrap{width:min(1320px,90%);margin:auto}header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.nav{height:80px;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{font-size:22px;font-weight:850;letter-spacing:-1px;line-height:1.1}.logo small{display:block;font-size:11px;letter-spacing:1px;font-weight:500;margin-top:5px}nav{display:flex;gap:32px;font-size:12px;font-weight:650;letter-spacing:1px}.menu{display:none}.eyebrow{font-size:12px;letter-spacing:2px;color:var(--muted);font-weight:600}h1,h2,h3,p{margin:0}h1{font-size:clamp(48px,8.5vw,118px);line-height:.99;letter-spacing:-.065em;margin:24px 0}h2{font-size:clamp(40px,6vw,82px);line-height:1.06;letter-spacing:-.055em;margin:18px 0}p{color:var(--muted);font-size:clamp(15px,1.5vw,19px)}.hero{padding:90px 0 0}.hero-copy{padding-bottom:44px}.slider{position:relative;aspect-ratio:2.05;overflow:hidden;background:#202020;touch-action:pan-y pinch-zoom;cursor:grab;user-select:none}.slider:active{cursor:grabbing}
-.slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;pointer-events:none}.slide.active{opacity:1;pointer-events:auto}.slide img,.photo img{width:100%;height:100%;object-fit:cover;display:block}.slide:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 55%,#0009)}.slide-label{position:absolute;bottom:24px;left:30px;color:white;z-index:1;font-size:13px;letter-spacing:2px}.controls{display:flex;align-items:center;gap:18px;padding:18px 0;font-size:13px}.track{height:2px;background:var(--line);flex:1}.track i{display:block;height:100%;background:var(--ink);transition:width .4s}.controls button{font-size:24px;min-width:44px;min-height:44px}.section{padding:100px 0;border-bottom:1px solid var(--line)}.about{display:grid;grid-template-columns:1.2fr 1fr;align-items:end;gap:60px}.section-head{margin-bottom:42px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 28px}.photo{aspect-ratio:4/3;overflow:hidden;background:#ededed}.photo img{transition:transform .7s}.brand:hover img{transform:scale(1.05)}.brand h3{font-size:clamp(23px,3vw,34px);letter-spacing:-.04em;margin:14px 0 2px}.brand p{font-size:15px}.status{font-size:10px;letter-spacing:1.6px;color:var(--muted);margin-top:10px}.wide{grid-column:1/-1}.wide .photo{aspect-ratio:2.6}
+:root{--bg:#ffffff;--ink:#111111;--muted:#595959;--line:#dedede}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;isolation:isolate;color:var(--ink);font-family:Pretendard,Arial,sans-serif;word-break:keep-all;overflow-wrap:break-word;line-height:1.65}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}button:focus-visible,a:focus-visible{outline:2px solid #111111;outline-offset:5px}.wrap{width:min(1320px,90%);margin:auto}header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.nav{height:80px;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{font-size:26px;font-weight:850;letter-spacing:-1px;line-height:1.1}.logo small{display:block;font-size:13px;letter-spacing:1px;font-weight:500;margin-top:5px}nav{display:flex;gap:32px;font-size:12px;font-weight:650;letter-spacing:1px}.menu{display:none}.eyebrow{font-size:12px;letter-spacing:2px;color:var(--muted);font-weight:600}h1,h2,h3,p{margin:0}h1{font-size:clamp(48px,8.5vw,118px);line-height:.99;letter-spacing:-.065em;margin:24px 0}h2{font-size:clamp(40px,6vw,82px);line-height:1.06;letter-spacing:-.055em;margin:18px 0}p{color:var(--muted);font-size:clamp(15px,1.5vw,19px)}.hero{padding:90px 0 0}.hero-copy{padding-bottom:44px}.slider{--preview-width:11%;--preview-gap:10px;position:relative;aspect-ratio:3;overflow:hidden;touch-action:pan-y pinch-zoom;cursor:grab;user-select:none}
+.slider-preview{position:absolute;inset-block:9%;width:var(--preview-width);background:var(--bg);overflow:hidden;pointer-events:none}
+.slider-preview-prev{left:0}
+.slider-preview-next{right:0}
+.slider-preview img{display:block;width:100%;height:100%;object-fit:cover;opacity:.4}.slider:active{cursor:grabbing}
+.slide{position:absolute;inset:0 calc(var(--preview-width) + var(--preview-gap));opacity:0;transition:opacity 1s ease;pointer-events:none}.slide.active{opacity:1;pointer-events:auto}.slide img,.photo img{width:100%;height:100%;object-fit:cover;display:block}.slide:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 55%,#0009)}.slide-label{position:absolute;bottom:24px;left:30px;color:white;z-index:1;font-size:13px;letter-spacing:2px}.controls{display:flex;align-items:center;gap:18px;padding:18px 0;font-size:13px}.track{height:2px;background:var(--line);flex:1}.track i{display:block;height:100%;background:var(--ink);transition:width .4s}.controls button{font-size:24px;min-width:44px;min-height:44px}.section{padding:100px 0;border-bottom:1px solid var(--line)}.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start;gap:18px 60px}.about .eyebrow{grid-column:1/-1}.about h2{margin:0}.section-head{margin-bottom:42px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 28px}.photo{aspect-ratio:4/3;overflow:hidden;background:#ededed}.photo img{transition:transform .7s}.brand:hover img{transform:scale(1.05)}.brand h3{font-size:clamp(23px,3vw,34px);letter-spacing:-.04em;margin:14px 0 2px}.brand p{font-size:15px}.status{font-size:10px;letter-spacing:1.6px;color:var(--muted);margin-top:10px}.wide{grid-column:1/-1}.wide .photo{aspect-ratio:2.6}
 .instagram-link,.map-link{display:inline-flex;align-items:center;gap:8px;width:fit-content;max-width:100%;font-size:14px;font-weight:650}
 .instagram-link svg,.map-link svg{flex-shrink:0}
 .instagram-link:hover span,.instagram-link:focus-visible span,.map-link:hover span,.map-link:focus-visible span{text-decoration:underline;text-underline-offset:4px}
@@ -22,7 +26,7 @@
 .contact-channels{display:grid;justify-items:start;gap:5px;margin-top:28px;text-align:left;font-size:13px}
 .contact-channels h3{font-size:inherit;font-weight:650;margin:0 0 2px}
 .contact-channels a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
-footer{padding:36px 0;display:flex;justify-content:space-between;gap:20px;font-size:12px;color:var(--muted)}.reveal{opacity:1;transform:none}.js .reveal.wait{opacity:0;transform:translateY(24px)}.reveal{transition:opacity .8s,transform .8s}.note{font-size:11px;color:var(--muted);margin-top:8px}.hero-copy{animation:enter .8s both}@keyframes enter{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}@media(max-width:700px){html{scroll-padding-top:78px}.wrap{width:90%}.nav{height:64px}.logo{font-size:19px}.menu{display:block;font-size:24px;min-width:44px;min-height:44px}nav{display:none;position:absolute;top:64px;left:0;right:0;background:var(--bg);padding:24px 5%;flex-direction:column;gap:20px;border-bottom:1px solid var(--line)}nav.open{display:flex}.hero{padding-top:54px}.hero-copy{padding-bottom:28px}.slider{aspect-ratio:4/3}.slide-label{left:16px;bottom:16px;font-size:11px}.section{padding:65px 0}.about{grid-template-columns:1fr;gap:20px}.grid{grid-template-columns:1fr;gap:32px}.wide .photo{aspect-ratio:4/3}.section-head{margin-bottom:26px}footer{flex-direction:column;gap:8px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.js .reveal.wait{opacity:1;transform:none}}
+footer{padding:36px 0;display:flex;justify-content:space-between;gap:20px;font-size:12px;color:var(--muted)}.reveal{opacity:1;transform:none}.js .reveal.wait{opacity:0;transform:translateY(24px)}.reveal{transition:opacity .8s,transform .8s}.note{font-size:11px;color:var(--muted);margin-top:8px}@media(prefers-reduced-motion:no-preference){body{animation:page-enter 1.15s ease-out both}}@keyframes page-enter{from{opacity:0}to{opacity:1}}@media(max-width:700px){html{scroll-padding-top:78px}.wrap{width:90%}.nav{height:64px}.logo{font-size:22px}.logo small{font-size:12px}.menu{display:block;font-size:24px;min-width:44px;min-height:44px}nav{display:none;position:absolute;top:64px;left:0;right:0;background:var(--bg);padding:24px 5%;flex-direction:column;gap:20px;border-bottom:1px solid var(--line)}nav.open{display:flex}.hero{padding-top:54px}.hero-copy{padding-bottom:28px}.slider{--preview-width:7%;--preview-gap:4px;aspect-ratio:1.72}.slide-label{left:16px;bottom:16px;font-size:11px}.section{padding:65px 0}.about{grid-template-columns:minmax(0,1fr);gap:16px}.grid{grid-template-columns:1fr;gap:32px}.wide .photo{aspect-ratio:4/3}.section-head{margin-bottom:26px}footer{flex-direction:column;gap:8px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.js .reveal.wait{opacity:1;transform:none}}
 
 .brand-trigger{position:relative;display:block;width:100%;aspect-ratio:1;padding:0;border:0;cursor:pointer;color:var(--ink);font:inherit}
 .brand .brand-trigger img{object-fit:contain;transform:none}
@@ -84,13 +88,46 @@ html:has(.brand-dialog[open]){overflow:hidden}
 .is-ready .business-copy:not(.is-current){color:var(--muted)}
 .business-copy.is-current::before{content:"";position:absolute;inset:0 -1px 0 auto;width:2px;background:var(--ink)}
 @media(max-width:700px){
-  .business-slider{grid-template-columns:minmax(0,1fr);grid-template-areas:"visual" "details";gap:20px}
-  .business-photo{aspect-ratio:4/3}
-  .business-details{border-right:0;border-left:1px solid var(--line)}
-  .business-copy{padding:24px 0 24px 18px}
-  .business-copy.is-current::before{inset:0 auto 0 -1px}
+  .business-slider{grid-template-columns:minmax(0,1fr);grid-template-areas:"visual" "details";gap:10px}
+  .is-ready .business-heading{display:none}
+  .business-photos,.business-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .is-ready .business-photos{border-radius:0;overflow:visible}
+  .is-ready .business-photo{grid-area:auto;aspect-ratio:4/3;border-radius:8px;transform:none;opacity:1;transition:none}
+  .business-photo .business-logo{top:6px;left:6px;width:clamp(38px,10vw,54px)}
+  .business-photo span{right:6px;bottom:6px;padding:3px 6px;font-size:11px}
+  .business-details,.business-copy + .business-copy{border:0}
+  .business-copy{padding:0}
+  .business-copy h3{font-size:clamp(17px,4.5vw,24px)}
+  .business-copy .business-subtitle{font-size:13px;line-height:1.45;word-break:keep-all}
+  .business-copy .status{margin-top:6px}
+  .is-ready .business-copy:not(.is-current){color:var(--ink)}
+  .business-copy.is-current::before,.is-ready .business-copy .business-description,.is-ready .business-copy .brand-links{display:none}
 }
-</style></head><body><header><div class="wrap nav"><a class="logo" href="#home">JJ COMPANY.<small>제이제이컴퍼니</small></a><button class="menu" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav">☰</button><nav id="nav"><a href="#about">ABOUT</a><a href="#brands">BRANDS</a><a href="#projects">PROJECTS</a><a href="#contact">CONTACT</a></nav></div></header><main class="wrap" id="home"><section class="hero"><div class="hero-copy"><h1>Beyond Space.<br>Create Culture.</h1><p>공간을 넘어, 새로운 문화를 만듭니다.</p></div><div class="slider" aria-label="브랜드 이미지 슬라이드"><div class="slide active"><img src="assets/images/garage-slide.jpg" alt="드럼과 키보드가 갖춰진 제이제이개러지 합주실"><span class="slide-label">JJ GARAGE / SOUND & PERFORMANCE</span></div><div class="slide"><img src="assets/images/studio-slide.jpg" alt="제이제이스튜디오의 마이크와 모니터 스피커"><span class="slide-label">JJ STUDIO / MUSIC & PRACTICE</span></div><div class="slide"><img src="assets/images/garage-slide-front.jpg" alt="드럼을 중심으로 본 제이제이개러지 합주실 전경"><span class="slide-label">JJ GARAGE / SOUND & PERFORMANCE</span></div><div class="slide"><img src="assets/images/studio-slide-sign.jpg" alt="제이제이스튜디오 입구의 조명 간판"><span class="slide-label">JJ STUDIO / MUSIC & PRACTICE</span></div><div class="slide"><img src="assets/images/garage-slide-drums.jpg" alt="드럼 세트 뒤에서 바라본 제이제이개러지 합주실"><span class="slide-label">JJ GARAGE / SOUND & PERFORMANCE</span></div><div class="slide"><img src="assets/images/studio-brand.jpg" alt="제이제이스튜디오 간판이 보이는 내부 복도"><span class="slide-label">JJ STUDIO / MUSIC & PRACTICE</span></div><div class="slide"><img src="assets/images/garage-slide-detail.jpg" alt="제이제이개러지의 붉은 드럼과 벽면 포스터"><span class="slide-label">JJ GARAGE / SOUND & PERFORMANCE</span></div></div><div class="controls"><span id="count">01 / 07</span><div class="track"><i id="progress" style="width:14.2857%"></i></div><button id="pause" aria-label="자동 재생 일시 정지">Ⅱ</button><button id="prev" aria-label="이전 사진">←</button><button id="next" aria-label="다음 사진">→</button></div></section><section class="section about reveal" id="about"><div><div class="eyebrow">01 / ABOUT US</div><h2>One Company.<br>Endless Possibilities.</h2></div><div class="about-copy"><p>제이제이컴퍼니는 프라이빗 합주실 제이제이개러지와 개인 음악연습실 제이제이스튜디오를 운영합니다.</p><p>음악 공간 운영을 바탕으로 문화 공간과 미디어 콘텐츠 사업을 준비하고 있습니다.</p></div></section><section class="section" id="brands" aria-labelledby="business-title">
+
+html{background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#fffffff5,#ffffff96),url("assets/images/jj-hero-music-ai.jpg") right center / cover no-repeat}
+@media(max-width:700px){
+  body::before{background-image:linear-gradient(#fffffff0,#ffffffa8),url("assets/images/jj-hero-music-ai.jpg");background-position:center,right bottom}
+}
+
+.about-history{grid-column:1/-1;margin-top:24px;padding-top:26px;border-top:1px solid var(--line);font-size:14px}
+.about-history h3{margin:0 0 12px;text-align:center;font-size:17px}
+.about-history ol{position:relative;max-width:540px;margin:0 auto;padding:0;list-style:none}
+.about-history ol::before{content:"";position:absolute;inset:24px auto 24px 50%;width:1px;background:var(--line);transform:translateX(-50%)}
+.about-history li{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:baseline;gap:clamp(20px,5vw,48px);padding:12px 0}
+.about-history li::before{content:"";position:absolute;top:50%;left:50%;width:8px;height:8px;border:2px solid var(--ink);border-radius:50%;background:var(--bg);transform:translate(-50%,-50%)}
+.about-history time{color:var(--muted);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.about-history li span{font-weight:650}
+.contact-channels p{margin:0 0 4px;color:var(--muted)}
+</style></head><body><header><div class="wrap nav"><a class="logo" href="#home">JJ COMPANY.<small>제이제이컴퍼니</small></a><button class="menu" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav">☰</button><nav id="nav"><a href="#about">ABOUT</a><a href="#brands">BRANDS</a><a href="#projects">PROJECTS</a><a href="#contact">CONTACT</a></nav></div></header><main id="home"><section class="hero"><div class="hero-copy wrap"><h1>Beyond Space.<br>Create Culture.</h1><p>공간을 넘어, 새로운 문화를 만듭니다.</p></div><div class="slider" aria-label="브랜드 이미지 슬라이드"><div class="slider-preview slider-preview-prev" aria-hidden="true"><img alt=""></div><div class="slider-preview slider-preview-next" aria-hidden="true"><img alt=""></div><div class="slide active"><img src="assets/images/garage-slide.jpg" alt="드럼과 키보드가 갖춰진 제이제이개러지 합주실"><span class="slide-label">JJ GARAGE / SOUND & PERFORMANCE</span></div><div class="slide"><img src="assets/images/studio-slide.jpg" alt="제이제이스튜디오의 마이크와 모니터 스피커"><span class="slide-label">JJ STUDIO / MUSIC & PRACTICE</span></div><div class="slide"><img src="assets/images/garage-slide-front.jpg" alt="드럼을 중심으로 본 제이제이개러지 합주실 전경"><span class="slide-label">JJ GARAGE / SOUND & PERFORMANCE</span></div><div class="slide"><img src="assets/images/studio-slide-sign.jpg" alt="제이제이스튜디오 입구의 조명 간판"><span class="slide-label">JJ STUDIO / MUSIC & PRACTICE</span></div><div class="slide"><img src="assets/images/garage-slide-drums.jpg" alt="드럼 세트 뒤에서 바라본 제이제이개러지 합주실"><span class="slide-label">JJ GARAGE / SOUND & PERFORMANCE</span></div><div class="slide"><img src="assets/images/studio-brand.jpg" alt="제이제이스튜디오 간판이 보이는 내부 복도"><span class="slide-label">JJ STUDIO / MUSIC & PRACTICE</span></div><div class="slide"><img src="assets/images/garage-slide-detail.jpg" alt="제이제이개러지의 붉은 드럼과 벽면 포스터"><span class="slide-label">JJ GARAGE / SOUND & PERFORMANCE</span></div></div><div class="controls wrap"><span id="count">01 / 07</span><div class="track"><i id="progress" style="width:14.2857%"></i></div><button id="pause" aria-label="자동 재생 일시 정지">Ⅱ</button><button id="prev" aria-label="이전 사진">←</button><button id="next" aria-label="다음 사진">→</button></div></section><section class="section about reveal wrap" id="about"><div class="eyebrow">01 / ABOUT US</div><h2>One Company.<br>Endless Possibilities.</h2><div class="about-copy"><p>제이제이컴퍼니는 프라이빗 합주실 제이제이개러지와 개인 음악연습실 제이제이스튜디오를 운영합니다.</p><p>음악 공간 운영을 바탕으로 문화 공간과 미디어 콘텐츠 사업을 준비하고 있습니다.</p></div>
+<div class="about-history">
+  <h3>주요 연혁</h3>
+  <ol>
+    <li><time datetime="2026-09-02">2026.09</time><span>제이제이스튜디오 오픈</span></li>
+    <li><time datetime="2026-10-26">2026.10</time><span>제이제이개러지 오픈</span></li>
+  </ol>
+</div>
+</section><section class="section wrap" id="brands" aria-labelledby="business-title">
 <div class="section-head reveal"><div class="eyebrow">02 / OUR BUSINESS</div><h2 id="business-title">Our Brands.</h2><p>서로 다른 브랜드, 하나의 철학.</p></div>
 <div class="business-slider">
   <div class="business-visual">
@@ -101,7 +138,7 @@ html:has(.brand-dialog[open]){overflow:hidden}
     <article class="brand business-copy" id="business-studio"><h3><button type="button" class="business-select">JJ STUDIO</button></h3><p class="business-subtitle">제이제이스튜디오 · 개인 음악연습실</p><p class="business-description">보컬 발성과 악기 연주를 자기 속도에 맞춰 연습하고, 공연이나 오디션을 앞두고 한 곡을 점검할 수 있는 공간입니다.</p><div class="status"><time datetime="2026-09-02">26.09.02</time> 오픈</div><div class="brand-links"><a class="instagram-link" href="https://www.instagram.com/jj_studio_hongdae/" aria-label="제이제이스튜디오 인스타그램"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>@jj_studio_hongdae</span></a><a class="map-link" href="https://naver.me/xUZR2dQW" aria-label="제이제이스튜디오 네이버 지도"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a></div></article><article class="brand business-copy" id="business-garage"><h3><button type="button" class="business-select">JJ GARAGE</button></h3><p class="business-subtitle">제이제이개러지 · 프라이빗 합주실</p><p class="business-description">드럼, 키보드, 앰프가 갖춰진 공간에서 밴드의 합을 맞추고 공연에 앞서 리허설할 수 있습니다.</p><div class="status"><time datetime="2026-10-26">26.10.26</time> 오픈</div><div class="brand-links"><a class="instagram-link" href="https://www.instagram.com/jj_garage_hongdae/" aria-label="제이제이개러지 인스타그램"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>@jj_garage_hongdae</span></a><a class="map-link" href="https://naver.me/FvTOX48p" aria-label="제이제이개러지 네이버 지도"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>네이버 지도</span></a></div></article>
   </div>
 </div>
-</section><section class="section" id="projects"><div class="section-head reveal"><div class="eyebrow">03 / FUTURE PROJECTS</div><h2>What's Next.</h2><p>제이제이컴퍼니가 준비 중인 사업을 소개합니다.</p></div><div class="grid"><article class="brand reveal"><div class="photo"><img loading="lazy" src="assets/images/jj-space-concept.jpg" alt="밝은 목모보드 벽과 라이브 무대가 있는 제이제이스페이스 재즈 바 콘셉트"></div><h3>JJ SPACE</h3><p>제이제이스페이스 · 재즈 & 문화공간</p><div class="status">2027년 오픈 예정</div></article><article class="brand reveal"><div class="photo"><img loading="lazy" src="assets/images/jj-media-concept.jpg" alt="푸른 배경과 카메라가 있는 제이제이미디어 촬영 스튜디오 콘셉트"></div><h3>JJ MEDIA</h3><p>제이제이미디어 · 미디어 & 콘텐츠</p><div class="status">2027년 오픈 예정</div></article><article class="brand wide reveal"><div class="photo"><img loading="lazy" src="assets/images/jj-works-concept.jpg" alt="자연광이 들어오는 제이제이웍스 공동 작업실 콘셉트"></div><h3>JJ WORKS</h3><p>제이제이웍스 · 신규 프로젝트</p><div class="status">2028년 오픈 예정</div></article></div></section><section class="section contact reveal" id="contact"><div class="eyebrow">04 / CONTACT</div><h2>Let's create<br>something together.</h2><div class="contact-channels"><h3>사업 제휴 및 비즈니스 문의</h3><a href="mailto:jungu0416@naver.com">jungu0416@naver.com</a><a href="tel:01071647233">010-7164-7233</a></div></section><footer><div><strong>JJ COMPANY.</strong><br>© 2026 JJ COMPANY. All rights reserved.</div><div>SEOUL, KOREA<br>제이제이컴퍼니</div></footer></main>
+</section><section class="section wrap" id="projects"><div class="section-head reveal"><div class="eyebrow">03 / FUTURE PROJECTS</div><h2>What's Next.</h2><p>제이제이컴퍼니가 준비 중인 사업을 소개합니다.</p></div><div class="grid"><article class="brand reveal"><div class="photo"><img loading="lazy" src="assets/images/jj-space-concept.jpg" alt="밝은 목모보드 벽과 라이브 무대가 있는 제이제이스페이스 재즈 바 콘셉트"></div><h3>JJ SPACE</h3><p>제이제이스페이스 · 재즈 & 문화공간</p><div class="status">2027년 오픈 예정</div></article><article class="brand reveal"><div class="photo"><img loading="lazy" src="assets/images/jj-media-concept.jpg" alt="푸른 배경과 카메라가 있는 제이제이미디어 촬영 스튜디오 콘셉트"></div><h3>JJ MEDIA</h3><p>제이제이미디어 · 미디어 & 콘텐츠</p><div class="status">2027년 오픈 예정</div></article><article class="brand wide reveal"><div class="photo"><img loading="lazy" src="assets/images/jj-works-concept.jpg" alt="자연광이 들어오는 제이제이웍스 공동 작업실 콘셉트"></div><h3>JJ WORKS</h3><p>제이제이웍스 · 신규 프로젝트</p><div class="status">2028년 오픈 예정</div></article></div></section><section class="section contact reveal wrap" id="contact"><div class="eyebrow">04 / CONTACT</div><h2>Let's create<br>something together.</h2><div class="contact-channels"><h3>사업 제휴 및 비즈니스 문의</h3><p>공연 기획, 공간 협업, 콘텐츠 제작 관련 제안을 받습니다.</p><a href="mailto:jungu0416@naver.com">jungu0416@naver.com</a><a href="tel:01071647233">010-7164-7233</a></div></section><footer class="wrap"><div><strong>JJ COMPANY.</strong><br>© 2026 JJ COMPANY. All rights reserved.</div><div>SEOUL, KOREA<br>제이제이컴퍼니</div></footer></main>
 <dialog class="brand-dialog" id="studio-details" aria-labelledby="studio-details-title">
   <div class="brand-dialog-content">
     <form method="dialog"><button type="submit" class="brand-dialog-close" aria-label="닫기" autofocus>×</button></form>
@@ -138,7 +175,20 @@ html:has(.brand-dialog[open]){overflow:hidden}
   </div>
 </dialog>
 <script>
-const menu=document.querySelector('.menu'),nav=document.querySelector('nav');function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}menu.addEventListener('click',()=>{if(nav.classList.contains('open'))closeMenu();else{nav.classList.add('open');menu.setAttribute('aria-expanded','true');menu.textContent='×'}});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});const slides=[...document.querySelectorAll('.slide')];let index=0,timer,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;const pause=document.querySelector('#pause');function show(n){index=(n+slides.length)%slides.length;slides.forEach((s,i)=>{s.classList.toggle('active',i===index);s.setAttribute('aria-hidden',i!==index)});document.querySelector('#count').textContent=`0${index+1} / 0${slides.length}`;document.querySelector('#progress').style.width=`${(index+1)/slides.length*100}%`}function restart(){clearInterval(timer);if(playing)timer=setInterval(()=>show(index+1),5000);pause.textContent=playing?'Ⅱ':'▶';pause.setAttribute('aria-label',playing?'자동 재생 일시 정지':'자동 재생 시작')}function move(n){show(n);restart()}document.querySelector('#prev').onclick=()=>move(index-1);document.querySelector('#next').onclick=()=>move(index+1);pause.onclick=()=>{playing=!playing;restart()};const slider = document.querySelector('.slider');
+const menu=document.querySelector('.menu'),nav=document.querySelector('nav');function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}menu.addEventListener('click',()=>{if(nav.classList.contains('open'))closeMenu();else{nav.classList.add('open');menu.setAttribute('aria-expanded','true');menu.textContent='×'}});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});const slides=[...document.querySelectorAll('.slide')];let index=0,timer,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;const pause=document.querySelector('#pause');function show(n) {
+  index = (n + slides.length) % slides.length;
+  slides.forEach((slide, position) => {
+    slide.classList.toggle('active', position === index);
+    slide.setAttribute('aria-hidden', position !== index);
+  });
+  const previous = slides[(index + slides.length - 1) % slides.length];
+  const next = slides[(index + 1) % slides.length];
+  document.querySelector('.slider-preview-prev img').src = previous.querySelector('img').src;
+  document.querySelector('.slider-preview-next img').src = next.querySelector('img').src;
+  document.querySelector('#count').textContent = `0${index + 1} / 0${slides.length}`;
+  document.querySelector('#progress').style.width = `${(index + 1) / slides.length * 100}%`;
+}
+function restart(){clearInterval(timer);if(playing)timer=setInterval(()=>show(index+1),5000);pause.textContent=playing?'Ⅱ':'▶';pause.setAttribute('aria-label',playing?'자동 재생 일시 정지':'자동 재생 시작')}function move(n){show(n);restart()}document.querySelector('#prev').onclick=()=>move(index-1);document.querySelector('#next').onclick=()=>move(index+1);pause.onclick=()=>{playing=!playing;restart()};const slider = document.querySelector('.slider');
 let swipeStart = null;
 
 slider.addEventListener('dragstart', event => event.preventDefault());
@@ -186,6 +236,7 @@ const businessHeading = businessSlider.querySelector('.business-heading h3');
 const businessPhotos = [...businessSlider.querySelectorAll('.business-photo')];
 const businessDetails = [...businessSlider.querySelectorAll('.business-copy')];
 let activeBusiness = 0;
+const compactBusiness = matchMedia('(max-width:700px)');
 
 function showBusiness(position) {
   const focusInPhoto = businessPhotos[activeBusiness].contains(document.activeElement);
@@ -194,28 +245,38 @@ function showBusiness(position) {
   businessPhotos.forEach((photo, index) => {
     const active = index === position;
     businessDetails[index].classList.toggle('is-current', active);
-    businessDetails[index].querySelector('.business-select').setAttribute('aria-pressed', String(active));
+    const selector = businessDetails[index].querySelector('.business-select');
+    if (compactBusiness.matches) {
+      selector.removeAttribute('aria-pressed');
+      selector.setAttribute('aria-haspopup', 'dialog');
+    } else {
+      selector.removeAttribute('aria-haspopup');
+      selector.setAttribute('aria-pressed', String(active));
+    }
     photo.dataset.position = index < position ? 'before' : index > position ? 'after' : 'current';
-    photo.inert = !active;
+    photo.inert = !compactBusiness.matches && !active;
   });
-  if (focusInPhoto && !businessPhotos[position].contains(document.activeElement)) {
+  if (!compactBusiness.matches && focusInPhoto && !businessPhotos[position].contains(document.activeElement)) {
     businessPhotos[position].focus({preventScroll:true});
   }
 }
 
 businessDetails.forEach((detail, index) => {
   detail.addEventListener('click', event => {
-    if (!event.target.closest('a')) showBusiness(index);
+    if (event.target.closest('a')) return;
+    if (compactBusiness.matches) businessPhotos[index].click();
+    else showBusiness(index);
   });
 });
 businessSlider.addEventListener('wheel', event => {
-  if (event.ctrlKey || !event.cancelable || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+  if (compactBusiness.matches || event.ctrlKey || !event.cancelable || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
   const next = activeBusiness + Math.sign(event.deltaY);
   if (next < 0 || next >= businessPhotos.length) return;
   event.preventDefault();
   showBusiness(next);
 }, {passive:false});
 
+compactBusiness.addEventListener('change', () => showBusiness(activeBusiness));
 showBusiness(0);
 businessSlider.classList.add('is-ready');
 </script></body></html>
